@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Routes } from './routes';
+import SettingsDropdown from '../components/settingsDropdown';
 import { colors } from '../theme';
 
 const temaApp = {
@@ -17,14 +18,14 @@ const temaApp = {
   },
 };
 
-
-export default function AppNavegacao() {
+export default function AppNavegacao({ onLogout }) {
   return (
     <SafeAreaProvider>
       <NavigationContainer theme={temaApp}>
         <StatusBar style="light" />
         <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
           <Routes />
+          <SettingsDropdown onLogout={onLogout} />
         </SafeAreaView>
       </NavigationContainer>
     </SafeAreaProvider>

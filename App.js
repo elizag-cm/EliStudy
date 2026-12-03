@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import BottomNav from './components/BottomNav';
-import SettingsDropdown from './components/settingsDropdown';
 import InicioScreen from './screens/InicioScreen';
 import ProgressoScreen from './screens/ProgressoScreen';
 import MateriasScreen from './screens/MateriasScreen';
@@ -10,10 +8,10 @@ import TarefasScreen from './screens/TarefasScreen';
 import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 import LoginScreen from './screens/LoginScreen';
 import CadastroScreen from './screens/CadastroScreen';
+import AppNavegacao from './navigation/AppNavegacao';
 import { colors } from './theme';
 
 export default function App() {
-  const [aba, setAba] = useState('inicio');
   const [logado, setLogado] = useState(false);
   const [telaAuth, setTelaAuth] = useState('login');
 
@@ -29,9 +27,9 @@ export default function App() {
       }
       if (telaAuth === 'recuperarSenha') {
         return (
-            <ForgotPasswordScreen
-                onVoltar={() => setTelaAuth('login')}
-            />
+          <ForgotPasswordScreen
+            onVoltar={() => setTelaAuth('login')}
+          />
         );
       }
 
@@ -40,41 +38,26 @@ export default function App() {
           onLogin={() => setLogado(true)}
           onCadastro={() => setTelaAuth('cadastro')}
           onRecuperarSenha={() => setTelaAuth('recuperarSenha')}
-          />
-      )
+        />
+      );
     }
-    if (aba === 'materias') return <MateriasScreen />;
-    if (aba === 'tarefas') return <TarefasScreen />;
-    if (aba === 'inicio') return <InicioScreen onNavegar={setAba} />;
-    return <ProgressoScreen />;
+
+    return (
+      <AppNavegacao
+        onLogout={() => {
+          setLogado(false);
+          setTelaAuth('login');
+        }}
+      />
+    );
   }
 
   return (
     <View style={styles.container}>
-
-        <StatusBar style="light" />
-
-        <View style={styles.tela}>
-          {renderTela()}
-        </View>
-
-        {logado && (
-          <SettingsDropdown
-            onLogout={() => {
-              setLogado(false)
-              setTelaAuth('login')
-              setAba('inicio')}
-            } 
-          />
-        )}
-
-        {logado && (
-          <BottomNav
-            abaAtiva={aba}
-            onChange={setAba} 
-          />
-        )}
-
+      <StatusBar style="light" />
+      <View style={styles.tela}>
+        {renderTela()}
+      </View>
     </View>
   );
 }

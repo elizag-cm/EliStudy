@@ -21,7 +21,10 @@ const TAREFAS_INICIAIS = [
 ];
 
 /** Tela Início. onNavegar(aba) troca a aba do app (ex.: 'tarefas', 'materias'). */
-export default function InicioScreen({ onNavegar }) {
+export default function InicioScreen({ onNavegar, navigation }) {
+  // Mantém a navegação antiga e, quando a tela estiver dentro das abas, usa o React Navigation.
+  const navegar = onNavegar || ((aba) => navigation.navigate(aba === 'materias' ? 'Materias' : 'Tarefas'));
+
   const [tarefas, setTarefas] = useState(TAREFAS_INICIAIS);
   const [emAndamentoId, setEmAndamentoId] = useState(null);
 
@@ -42,7 +45,7 @@ export default function InicioScreen({ onNavegar }) {
 
         <ResumoProgresso percentual={72} variacao={8} />
 
-        <SectionHeader titulo="Hoje" link="Ver cronograma >" onPressLink={() => onNavegar('materias')} />
+        <SectionHeader titulo="Hoje" link="Ver cronograma >" onPressLink={() => navegar('materias')} />
         {CRONOGRAMA.map((item) => (
           <CronogramaItem
             key={item.id}
@@ -52,7 +55,7 @@ export default function InicioScreen({ onNavegar }) {
           />
         ))}
 
-        <SectionHeader titulo="Próximas tarefas" link="Ver todas" onPressLink={() => onNavegar('tarefas')} />
+        <SectionHeader titulo="Próximas tarefas" link="Ver todas" onPressLink={() => navegar('tarefas')} />
         {tarefas.map((t) => (
           <TarefaResumo key={t.id} tarefa={t} onToggle={() => alternarTarefa(t.id)} />
         ))}
